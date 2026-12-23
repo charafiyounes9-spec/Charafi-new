@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#090909">
+<title>CHARAFI TOOLS</title>
+<style>
+:root{--bg:#090909;--gold:#ffc52e;--border:#5b3b0a;--text:#fff;--muted:#b9b1a1}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#29200c 0,#090909 42%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+header{padding:16px;text-align:center;background:linear-gradient(135deg,#090909,#241600 60%,#090909);border-bottom:2px solid var(--gold)}
+header h1{margin:0;font-size:20px;font-weight:900;color:var(--gold)}
+.container{padding:16px;max-width:680px;margin:auto}.page{display:none}.page.active{display:block}
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tile{background:linear-gradient(145deg,#211a0d,#0d0d0d);border:1px solid #9a6b16;border-radius:20px;padding:20px 10px;min-height:112px;color:#ffe4a0;font-weight:900;display:flex;align-items:center;justify-content:center}
+.panel{background:linear-gradient(145deg,#19150d,#0c0c0c);border:1px solid var(--border);border-radius:19px;padding:16px;margin-top:14px}
+h2{font-size:19px;margin:0 0 14px;color:var(--gold)}h3{font-size:15px;margin:16px 0 9px}
+input,select{width:100%;border:1px solid #6b4a12;border-radius:12px;padding:12px;background:#100e09;margin:6px 0;outline:none;color:white}
+.btn{width:100%;border:0;border-radius:13px;padding:12px 14px;background:linear-gradient(135deg,#ffcf45,#e88b09);color:#171006;font-weight:900;margin-top:8px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.secondary{background:#211a0d;color:#ffda78;border:1px solid #805b16}.btn.wa{background:#16a34a;color:#fff}
+.btn-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+.btn-row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid #805b16;background:#17130b;color:var(--gold);padding:9px 14px;border-radius:12px;font-weight:800;margin-bottom:12px}
+.qr-hint{text-align:center;color:var(--muted);font-size:12px;margin-top:8px}
+.wifi-edit-box{margin-top:10px;background:#171209;border:1px solid #5b3b0a;border-radius:13px;padding:10px;text-align:right;font-size:12px}
+.wifi-edit-box summary{color:#ffe4a0;font-weight:800;cursor:pointer;list-style:none}
+.ct-chip{border:1px solid #6b4a12;background:#141008;color:#d6c7a8;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800}
+.ct-chip.active{background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006;border-color:var(--gold)}
+
+.gold-karat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.gold-karat-card{background:#120e07;border:1px solid #6b4a12;border-radius:14px;padding:10px 8px;text-align:center}
+.gold-karat-card.active{border-color:var(--gold);background:linear-gradient(145deg,#241907,#120d05)}
+.gold-karat-name{font-size:12px;color:#ffe4a0;font-weight:800}.gold-karat-val{font-size:16px;font-weight:900;color:var(--gold);margin-top:4px;direction:ltr}.gold-karat-sub{font-size:10.5px;color:var(--muted);margin-top:2px;direction:ltr}
+.gold-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.gold-tab{border:1px solid #6b4a12;background:#141008;color:#d6c7a8;border-radius:11px;padding:9px 6px;font-size:12px;font-weight:800}
+.gold-tab.active{background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006;border-color:var(--gold)}
+.gold-example-card{background:#151109;border:1px solid #5b3b0a;border-radius:14px;padding:11px 12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gold-ex-title{font-weight:900;color:#ffe4a0;font-size:13.5px}.gold-ex-desc{font-size:11.5px;color:var(--muted);margin-top:2px}.gold-ex-price{text-align:left;direction:ltr}.gold-ex-main{font-size:15px;font-weight:900;color:var(--gold)}.gold-ex-alt{font-size:11px;color:#ffe4a0;margin-top:2px}
+.gold-calc-box{background:#120e07;border:1px solid #6b4a12;border-radius:15px;padding:12px;margin-top:10px}
+.gold-calc-out{background:linear-gradient(145deg,#241908,#0f0b05);border:1.5px solid var(--gold);border-radius:14px;padding:12px;text-align:center;margin-top:8px}
+.gold-calc-val{font-size:24px;font-weight:900;color:var(--gold);direction:ltr}
+
+.wx-cities-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.wx-city-card{background:linear-gradient(145deg,#1f1709,#0e0b06);border:1px solid #7c5814;border-radius:15px;padding:13px 12px;color:#ffe4a0;font-weight:900;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.wx-detail-view{display:none}.wx-detail-view.active{display:block}
+.wx-back-cities{border:1px solid var(--gold);background:#241907;color:var(--gold);padding:8px 14px;border-radius:12px;font-weight:900;margin-bottom:10px}
+.wx-hero{background:linear-gradient(145deg,#241907,#0f0b05);border:1.5px solid #9a6b16;border-radius:18px;padding:16px}
+.wx-hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wx-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.wx-metric-box{background:#120e07;border:1px solid #5b3b0a;border-radius:12px;padding:9px;text-align:center}
+.wx-day-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+.wx-day-tab{border:1px solid #6b4a12;background:#141008;color:#ffe4a0;border-radius:11px;padding:9px;font-size:12px;font-weight:800}
+.wx-day-tab.active{background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006}
+.wx-hourly-strip{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 10px}
+.wx-hour-card{min-width:78px;background:#141008;border:1px solid #5b3b0a;border-radius:14px;padding:10px 7px;text-align:center;flex-shrink:0}
+.wx-hour-card.now{border-color:var(--gold)}
+.wx-hourly-table{display:grid;gap:5px;max-height:300px;overflow-y:auto}
+.wx-hour-row{display:grid;grid-template-columns:56px 28px 1fr 56px 54px;align-items:center;gap:6px;background:#151109;border:1px solid #422c08;border-radius:10px;padding:7px 9px;font-size:12px}
+.wx-days-list{display:grid;gap:7px;margin-top:10px}
+.wx-day-row{display:flex;justify-content:space-between;align-items:center;background:#151109;border:1px solid #5b3b0a;border-radius:12px;padding:10px 12px;font-size:13px}
+
+.fx-rate-banner{background:linear-gradient(135deg,#241907,#120d05);border:1px solid #9a6b16;border-radius:15px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.fx-rate-main{font-size:16px;font-weight:900;color:var(--gold);direction:ltr}.fx-rate-meta{font-size:11px;color:var(--muted);margin-top:3px}
+.fx-status{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#142b1c;color:#4ade80;border:1px solid #166534}
+.fx-status.offline{background:#2d1f0a;color:#fbbf24;border-color:#92400e}
+.fx-mode-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.fx-mode-btn{border:1px solid #6b4a12;background:#141008;color:#d6c7a8;border-radius:11px;padding:9px;font-size:12px;font-weight:800}
+.fx-mode-btn.active{background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006}
+.fx-desk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.fx-desk-box{background:#120e07;border:1px solid #5b3b0a;border-radius:13px;padding:9px;text-align:center}.fx-desk-box.selected{border-color:var(--gold)}
+.fx-card{background:#120e07;border:1px solid #6b4a12;border-radius:15px;padding:11px;margin:6px 0}.fx-row{display:grid;grid-template-columns:1.15fr 1fr;gap:8px}
+.fx-swap-wrap{display:flex;justify-content:center;margin:-10px 0}.fx-swap{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006;font-size:20px;font-weight:900}
+.fx-result-box{background:linear-gradient(145deg,#241908,#0f0b05);border:1.5px solid var(--gold);border-radius:16px;padding:14px;text-align:center;margin-top:10px}.fx-result-value{font-size:28px;font-weight:900;color:var(--gold);direction:ltr}
+.fx-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}.fx-chip{border:1px solid #7c5814;background:#191308;color:#ffe4a0;border-radius:11px;padding:9px;font-weight:800}
+.fx-table{margin-top:10px;display:grid;gap:6px}.fx-table-row{display:flex;justify-content:space-between;background:#151109;border:1px solid #4d3309;border-radius:11px;padding:9px 12px;font-size:13px;direction:ltr}
+
+.scan-capture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:10px}
+.scan-capture-btn{background:linear-gradient(145deg,#241908,#120d06);border:1.5px dashed #b47d1a;border-radius:16px;padding:15px 10px;color:#ffe4a0;font-weight:800}
+.scan-filter-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.scan-filter-btn{border:1px solid #6b4a12;background:#141008;color:#d6c7a8;border-radius:10px;padding:8px;font-size:12px;font-weight:800}
+.scan-filter-btn.active{background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006}
+.scan-pages-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.scan-page-card{background:#120e07;border:1px solid #7c5814;border-radius:14px;padding:8px}.scan-page-card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+.scan-page-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}.scan-page-tools button{border:1px solid #6b4a12;background:#1d160b;color:#ffe4a0;border-radius:8px;padding:5px;font-size:11px;font-weight:800}
+.scan-empty{background:#120e07;border:1px dashed #5b3b0a;border-radius:14px;padding:20px;text-align:center;color:var(--muted);margin-top:10px}
+
+.route-box{background:#151109;border:1px solid #9a6b16;border-radius:15px;padding:12px;margin-top:12px;display:none}.route-box.show{display:block}
+.route-stats{display:flex;justify-content:space-around;background:#0e0b06;border-radius:12px;padding:10px;margin:8px 0;font-weight:800}
+#map{width:100%;height:360px;border-radius:15px;margin-top:12px;background:#110e09}
+.saved-item{display:flex;flex-direction:column;gap:8px;background:#17130b;border:1px solid #5b3b0a;border-radius:14px;padding:11px;margin:9px 0;font-size:13px}
+.saved-actions{display:flex;flex-wrap:wrap;gap:6px}.saved-actions button,.saved-actions a{border:0;border-radius:9px;padding:7px 10px;background:#d99112;color:#171006;font-weight:800;font-size:12px;text-decoration:none}
+.saved-actions .delete{background:#7f1d1d;color:#fff}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1b1408;border:1px solid var(--gold);color:#ffe4a0;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.2s;z-index:10000}.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header><h1>CHARAFI TOOLS</h1></header>
+<div class="container">
+  <section id="home" class="page active">
+    <div class="home-grid">
+      <button class="tile" onclick="showPage('gold')">🪙 CHARAFI GOLD</button>
+      <button class="tile" onclick="showPage('weather')">🇪🇸 CHARAFI WEATHER</button>
+      <button class="tile" onclick="showPage('locations')">📍 CHARAFI LOCATIONS</button>
+      <button class="tile" onclick="showPage('currency')">💱 CHARAFI CHANGE</button>
+      <button class="tile" onclick="showPage('scanner')">📄 CHARAFI SCANNER</button>
+    </div>
+  </section>
+
+  <section id="gold" class="page">
+    <button class="back" onclick="showPage('home')">→ رجوع</button>
+    <div class="panel">
+      <h2>🪙 أثمنة الذهب فالمغرب</h2>
+      <div class="fx-rate-banner">
+        <div><div class="fx-rate-main" id="goldMainDate">--</div><div class="fx-rate-meta" id="goldSourceMeta">--</div></div>
+        <div style="display:flex;gap:6px"><button class="ct-chip active" id="goldUnitBtn" onclick="toggleGoldDisplayUnit()">DH</button><button class="ct-chip" onclick="syncGoldWithFx(true)">🔄</button></div>
+      </div>
+      <div class="gold-karat-grid">
+        <div class="gold-karat-card active" id="kCard18" onclick="selectGoldKarat(18)"><div class="gold-karat-name">18k</div><div class="gold-karat-val" id="gPrice18">--</div><div class="gold-karat-sub" id="gAlt18">--</div></div>
+        <div class="gold-karat-card" id="kCard21" onclick="selectGoldKarat(21)"><div class="gold-karat-name">21k</div><div class="gold-karat-val" id="gPrice21">--</div><div class="gold-karat-sub" id="gAlt21">--</div></div>
+        <div class="gold-karat-card" id="kCard24" onclick="selectGoldKarat(24)"><div class="gold-karat-name">24k</div><div class="gold-karat-val" id="gPrice24">--</div><div class="gold-karat-sub" id="gAlt24">--</div></div>
+      </div>
+      <h3>💎 أمثلة (عيار <span id="goldActiveKaratLabel">18k</span>)</h3>
+      <div class="gold-tabs">
+        <button class="gold-tab active" data-gtab="snasl" onclick="setGoldTab('snasl')">سلاسل</button>
+        <button class="gold-tab" data-gtab="brasli" onclick="setGoldTab('brasli')">براسلي</button>
+        <button class="gold-tab" data-gtab="khwatm" onclick="setGoldTab('khwatm')">خواتم</button>
+      </div>
+      <div id="goldExamplesList"></div>
+      <div class="gold-calc-box">
+        <div class="fx-row">
+          <input id="goldCustomGrams" type="number" value="10" oninput="renderGoldSection()">
+          <select id="goldIncludeMaking" onchange="renderGoldSection()"><option value="raw">بلا صياغة</option><option value="making">مع الصياغة</option></select>
+        </div>
+        <div class="gold-calc-out"><div id="goldCalcDesc">--</div><div class="gold-calc-val" id="goldCalcMain">--</div><div id="goldCalcAlt">--</div></div>
+      </div>
+      <details class="wifi-edit-box"><summary>⚙️ إعدادات</summary>
+        <input id="goldCustom18Mad" type="number" placeholder="ثمن 18k بالدرهم" oninput="saveGoldCustomSettings()">
+        <input id="goldMakingPerGramMad" type="number" value="80" oninput="saveGoldCustomSettings()">
+        <button class="btn secondary" onclick="resetGoldCustomSettings()">افتراضي</button>
+      </details>
+    </div>
+  </section>
+
+  <section id="weather" class="page">
+    <button class="back" onclick="showPage('home')">→ رجوع</button>
+    <div id="wxCitiesPickerView" class="panel">
+      <h2>🇪🇸 طقس إسبانيا</h2>
+      <input id="wxSearchInput" placeholder="مدينة فإسبانيا..." onkeydown="if(event.key==='Enter')searchSpainWeather()">
+      <div class="btn-row"><button class="btn" onclick="searchSpainWeather()">🔎 بحث</button><button class="btn secondary" onclick="useGpsSpainWeather()">📍 GPS</button></div>
+      <div class="wx-cities-grid">
+        <button class="wx-city-card" onclick="openCityWeather(41.6488,-0.8891,'Zaragoza')">Zaragoza <span>←</span></button>
+        <button class="wx-city-card" onclick="openCityWeather(40.4168,-3.7038,'Madrid')">Madrid <span>←</span></button>
+        <button class="wx-city-card" onclick="openCityWeather(41.3874,2.1686,'Barcelona')">Barcelona <span>←</span></button>
+        <button class="wx-city-card" onclick="openCityWeather(39.4699,-0.3763,'Valencia')">Valencia <span>←</span></button>
+      </div>
+    </div>
+    <div id="wxDetailView" class="wx-detail-view"><div class="panel">
+      <button class="wx-back-cities" onclick="backToSpainCities()">← المدن</button>
+      <div class="wx-hero">
+        <div class="wx-hero-top"><div><div id="wxCityTitle">--</div><div id="wxConditionText">--</div></div><div><span id="wxIcon">🌡️</span> <strong id="wxTempMain">--°</strong></div></div>
+        <div class="wx-metrics"><div class="wx-metric-box">الإحساس: <span id="wxFeelsVal">--°</span></div><div class="wx-metric-box">الرطوبة: <span id="wxHumidityVal">--%</span></div><div class="wx-metric-box">الرياح: <span id="wxWindVal">--</span></div></div>
+      </div>
+      <div class="wx-day-tabs"><button class="wx-day-tab active" id="wxDayTabToday" onclick="switchHourlyDay(0)">اليوم</button><button class="wx-day-tab" id="wxDayTabTomorrow" onclick="switchHourlyDay(1)">غداً</button></div>
+      <div id="wxHourlyStrip" class="wx-hourly-strip"></div>
+      <div id="wxHourlyTable" class="wx-hourly-table"></div>
+      <div id="wxForecastList" class="wx-days-list"></div>
+    </div></div>
+  </section>
+
+  <section id="currency" class="page">
+    <button class="back" onclick="showPage('home')">→ رجوع</button>
+    <div class="panel">
+      <h2>💱 EUR ⇄ MAD</h2>
+      <div class="fx-rate-banner"><div><div class="fx-rate-main" id="fxUnitRate">--</div><div class="fx-rate-meta" id="fxUpdatedAt">--</div></div><span class="fx-status" id="fxStatusBadge">--</span></div>
+      <div class="fx-mode-tabs"><button class="fx-mode-btn active" data-mode="mid" onclick="setFxMode('mid')">السوق</button><button class="fx-mode-btn" data-mode="buy" onclick="setFxMode('buy')">شراء</button><button class="fx-mode-btn" data-mode="sell" onclick="setFxMode('sell')">بيع</button></div>
+      <div class="fx-desk-grid"><div class="fx-desk-box" id="fxBuyBox"><div id="fxBuyRateText">--</div></div><div class="fx-desk-box" id="fxSellBox"><div id="fxSellRateText">--</div></div></div>
+      <div class="fx-card"><div class="fx-row"><input id="fxAmount" type="number" value="1" oninput="convertCurrency()"><select id="fxFrom" onchange="onCurrencyPairChange()"><option value="EUR" selected>EUR</option><option value="MAD">MAD</option><option value="USD">USD</option><option value="GBP">GBP</option></select></div></div>
+      <div class="fx-swap-wrap"><button class="fx-swap" onclick="swapCurrencies()">⇅</button></div>
+      <div class="fx-card"><select id="fxTo" onchange="onCurrencyPairChange()"><option value="MAD" selected>MAD</option><option value="EUR">EUR</option><option value="USD">USD</option><option value="GBP">GBP</option></select></div>
+      <div class="fx-result-box"><div class="fx-result-value" id="fxResultValue">--</div><div id="fxReverseRate">--</div></div>
+      <div class="fx-chips" id="fxQuickChips"></div>
+      <div class="btn-row"><button class="btn" onclick="copyFxResult()">📋 نسخ</button><button class="btn secondary" onclick="fetchLiveRates(true)">🔄 تحديث</button></div>
+      <details class="wifi-edit-box"><summary>🏦 لوحة الصرافة</summary>
+        <input id="fxSpreadPct" type="number" value="0" oninput="saveSpreadSetting()">
+        <input id="fxBoardBuy" type="number" placeholder="شراء"><input id="fxBoardSell" type="number" placeholder="بيع">
+        <div class="btn-row"><button class="btn" onclick="applyBoardRates()">حفظ</button><button class="btn secondary" onclick="resetToAutoRate()">تلقائي</button></div>
+      </details>
+    </div>
+    <div class="panel"><div id="fxQuickTable" class="fx-table"></div></div>
+  </section>
+
+  <section id="scanner" class="page">
+    <button class="back" onclick="showPage('home')">→ رجوع</button>
+    <div class="panel">
+      <h2>📄 SCANNER → PDF</h2>
+      <input id="scanCameraInput" type="file" accept="image/*" capture="environment" style="display:none" onchange="handleScanFiles(this.files)">
+      <input id="scanGalleryInput" type="file" accept="image/*" multiple style="display:none" onchange="handleScanFiles(this.files)">
+      <div class="scan-capture-grid"><button class="scan-capture-btn" onclick="scanCameraInput.click()">📸 كاميرا</button><button class="scan-capture-btn" onclick="scanGalleryInput.click()">🖼️ صور</button></div>
+      <div class="scan-filter-bar"><button class="scan-filter-btn active" data-filter="doc" onclick="setScanFilter('doc')">وثيقة</button><button class="scan-filter-btn" data-filter="bw" onclick="setScanFilter('bw')">أبيض وأسود</button><button class="scan-filter-btn" data-filter="color" onclick="setScanFilter('color')">ألوان</button></div>
+      <input id="pdfFileName" value="CHARAFI-SCAN">
+      <div class="btn-row-3"><button class="btn" onclick="generateScannedPDF('download')">📥 PDF</button><button class="btn wa" onclick="generateScannedPDF('share')">📤 مشاركة</button><button class="btn secondary" onclick="clearScannedPages()">🗑️ مسح</button></div>
+      <div id="scanPagesContainer"></div>
+    </div>
+  </section>
+
+  <section id="locations" class="page">
+    <button class="back" onclick="showPage('home')">→ رجوع</button>
+    <div class="panel">
+      <h2>📍 LOCATIONS</h2>
+      <input id="freqAliasInput" placeholder="سمية"><input id="freqPasteInput" placeholder="رابط أو إحداثيات">
+      <div class="btn-row"><button class="btn" onclick="addFrequentLocation()">📌 إضافة</button><button class="btn secondary" onclick="pasteFromClipboardToFreq()">📋 لصق</button></div>
+      <div id="frequentLocationsList"></div>
+      <input id="placeSearch" placeholder="بحث..." onkeydown="if(event.key==='Enter')searchPlace()">
+      <div class="btn-row"><button class="btn" onclick="searchPlace()">🔎 بحث</button><button class="btn secondary" onclick="myLocation(true)">📍 موقعي</button></div>
+      <div id="searchResults"></div>
+      <input id="customPlaceName" placeholder="سمية الحفظ">
+      <div class="btn-row"><button class="btn" onclick="saveCurrentLocation()">💾 حفظ</button><button class="btn secondary" onclick="routeToSelectedPlace()">🧭 طريق</button></div>
+      <select id="travelMode"><option value="driving">سيارة</option><option value="walking">مشي</option><option value="cycling">دراجة</option></select>
+      <div id="routeBox" class="route-box"><div id="routeDestText"></div><div class="route-stats"><div>📏 <span id="routeDist">--</span></div><div>⏱️ <span id="routeTime">--</span></div></div><a id="openGoogleMapsLink" class="btn" target="_blank">Google Maps</a><button class="btn secondary" onclick="clearRoute()">مسح</button></div>
+      <div id="map"></div>
+    </div>
+    <div class="panel"><div id="savedLocations"></div></div>
+  </section>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+const FX_CACHE_KEY='charafi_fx_cache_v1',FX_BOARD_KEY='charafi_fx_board_v1',FX_SPREAD_KEY='charafi_fx_spread_v1',GOLD_SETTINGS_KEY='charafi_gold_settings_v1',LOC_STORAGE_KEY='charafi_locations_v2',FREQ_LOC_STORAGE_KEY='charafi_frequent_locations_v1';
+const scriptPromises=new Map();
+function loadScriptOnce(src){if(scriptPromises.has(src))return scriptPromises.get(src);const p=new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=res;s.onerror=rej;document.head.appendChild(s);});scriptPromises.set(src,p);return p;}
+function ensureLeaflet(){if(!document.getElementById('leafletCss')){const l=document.createElement('link');l.id='leafletCss';l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);}return typeof L!=='undefined'?Promise.resolve():loadScriptOnce('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');}
+function ensureJsPDF(){return window.jspdf?.jsPDF?Promise.resolve():loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');}
+function showToast(m){toast.textContent=m;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2000);}
+function escapeHtml(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');}
+function formatMoney(v,d=2){return Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'0.00';}
+let fxInit=false,goldInit=false,locInit=false;
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id)?.classList.add('active');if(id==='gold'){if(!fxInit){loadFxCache();fxInit=true;}if(!goldInit){loadGoldSettings();goldInit=true;}renderGoldSection();}else if(id==='currency'){if(!fxInit){loadFxCache();syncBoardInputs();renderQuickChips();fxInit=true;}convertCurrency();if(!fxIsLive)fetchLiveRates(false);}else if(id==='scanner'){renderScanPages();}else if(id==='locations'){if(!locInit){renderFrequentLocations();loadSavedLocations();locInit=true;}ensureLeaflet().then(()=>{initMap();map?.invalidateSize();});}}
+
+let goldSelectedKarat=18,goldActiveTab='snasl',goldDisplayUnit='MAD',goldSettings={custom18Mad:null,makingPerGramMad:80};
+const GOLD_EXAMPLES={snasl:[{name:'خفيفة',grams:5},{name:'متوسطة',grams:12},{name:'ثقيلة',grams:24}],brasli:[{name:'رقيق',grams:8},{name:'متوسط',grams:16},{name:'عريض',grams:30}],khwatm:[{name:'خفيف',grams:3},{name:'متوسط',grams:6},{name:'عريض',grams:10}]};
+function loadGoldSettings(){try{const p=JSON.parse(localStorage.getItem(GOLD_SETTINGS_KEY)||'null');if(p)goldSettings={...goldSettings,...p};}catch(e){}goldCustom18Mad.value=goldSettings.custom18Mad??'';goldMakingPerGramMad.value=goldSettings.makingPerGramMad;}
+function saveGoldCustomSettings(){const c=+goldCustom18Mad.value,m=+goldMakingPerGramMad.value;goldSettings.custom18Mad=c>50?c:null;goldSettings.makingPerGramMad=m>=0?m:0;localStorage.setItem(GOLD_SETTINGS_KEY,JSON.stringify(goldSettings));renderGoldSection();}
+function resetGoldCustomSettings(){goldSettings={custom18Mad:null,makingPerGramMad:80};localStorage.removeItem(GOLD_SETTINGS_KEY);loadGoldSettings();renderGoldSection();}
+function getGramPriceMad(k){const b=goldSettings.custom18Mad||780;return k===21?(b/0.75)*0.875:k===24?(b/0.75)*0.999:b;}
+function formatGoldAmount(mad){const r=Number(fxRatesEUR?.MAD)||10.9921,eur=mad/r;return goldDisplayUnit==='EUR'?{main:`${formatMoney(eur,2)} €`,alt:`${formatMoney(mad,0)} DH`}:{main:`${formatMoney(mad,0)} DH`,alt:`${formatMoney(eur,2)} €`};}
+function selectGoldKarat(k){goldSelectedKarat=k;document.querySelectorAll('.gold-karat-card').forEach(e=>e.classList.remove('active'));document.getElementById('kCard'+k)?.classList.add('active');renderGoldSection();}
+function setGoldTab(t){goldActiveTab=t;document.querySelectorAll('.gold-tab').forEach(b=>b.classList.toggle('active',b.dataset.gtab===t));renderGoldSection();}
+function toggleGoldDisplayUnit(){goldDisplayUnit=goldDisplayUnit==='MAD'?'EUR':'MAD';goldUnitBtn.textContent=goldDisplayUnit==='MAD'?'DH':'€';renderGoldSection();}
+async function syncGoldWithFx(m){await fetchLiveRates(false);renderGoldSection();if(m)showToast('تحدّث ✓');}
+function renderGoldSection(){goldMainDate.textContent=new Date().toLocaleDateString('ar-MA');goldSourceMeta.textContent=`1 € ≈ ${formatMoney(fxRatesEUR?.MAD||10.9921,2)} DH`;[18,21,24].forEach(k=>{const f=formatGoldAmount(getGramPriceMad(k));document.getElementById('gPrice'+k).textContent=f.main;document.getElementById('gAlt'+k).textContent=f.alt;});goldActiveKaratLabel.textContent=goldSelectedKarat+'k';const inc=goldIncludeMaking.value==='making',u=getGramPriceMad(goldSelectedKarat)+(inc?goldSettings.makingPerGramMad:0);goldExamplesList.innerHTML=(GOLD_EXAMPLES[goldActiveTab]||[]).map(i=>{const f=formatGoldAmount(i.grams*u);return `<div class="gold-example-card"><div><div class="gold-ex-title">${i.name}</div><div class="gold-ex-desc">${i.grams} غ</div></div><div class="gold-ex-price"><div class="gold-ex-main">${f.main}</div><div class="gold-ex-alt">${f.alt}</div></div></div>`;}).join('');const g=Math.max(0,+goldCustomGrams.value||0),cf=formatGoldAmount(g*u);goldCalcDesc.textContent=`${g} غ • ${goldSelectedKarat}k`;goldCalcMain.textContent=cf.main;goldCalcAlt.textContent=cf.alt;}
+
+let activeWxCity=null,latestWxHourly=null,latestWxDaily=null,activeHourlyDayOffset=0;
+function backToSpainCities(){wxDetailView.classList.remove('active');wxCitiesPickerView.style.display='block';}
+function openCityWeather(lat,lon,title){activeWxCity={lat,lon,title};activeHourlyDayOffset=0;wxCitiesPickerView.style.display='none';wxDetailView.classList.add('active');loadSelectedWeather();}
+function switchHourlyDay(o){activeHourlyDayOffset=o;wxDayTabToday.classList.toggle('active',o===0);wxDayTabTomorrow.classList.toggle('active',o===1);render24HourWeather();}
+function render24HourWeather(){if(!latestWxHourly?.time?.length)return;const t=latestWxDaily.time[activeHourlyDayOffset]||latestWxDaily.time[0];wxHourlyStrip.innerHTML='';wxHourlyTable.innerHTML='';for(let i=0;i<latestWxHourly.time.length;i++){const ts=latestWxHourly.time[i];if(!ts.startsWith(t))continue;const hh=ts.slice(11,16),temp=Math.round(latestWxHourly.temperature_2m[i]),pop=Math.round(latestWxHourly.precipitation_probability?.[i]||0);wxHourlyStrip.insertAdjacentHTML('beforeend',`<div class="wx-hour-card"><div>${hh}</div><div>${temp}°</div><div>💧${pop}%</div></div>`);wxHourlyTable.insertAdjacentHTML('beforeend',`<div class="wx-hour-row"><span>${hh}</span><span>🌡️</span><span>${temp}°C</span><span>💧${pop}%</span><span></span></div>`);}}
+async function loadSelectedWeather(){if(!activeWxCity)return;wxCityTitle.textContent=activeWxCity.title;const d=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${activeWxCity.lat}&longitude=${activeWxCity.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m&hourly=temperature_2m,precipitation_probability&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FMadrid&forecast_days=5`)).json();wxTempMain.textContent=`${Math.round(d.current.temperature_2m)}°`;wxFeelsVal.textContent=`${Math.round(d.current.apparent_temperature)}°`;wxHumidityVal.textContent=`${Math.round(d.current.relative_humidity_2m)}%`;wxWindVal.textContent=`${Math.round(d.current.wind_speed_10m)} km/h`;latestWxHourly=d.hourly;latestWxDaily=d.daily;render24HourWeather();wxForecastList.innerHTML=d.daily.time.map((iso,i)=>`<div class="wx-day-row"><span>${iso}</span><span>${Math.round(d.daily.temperature_2m_max[i])}° / ${Math.round(d.daily.temperature_2m_min[i])}°</span></div>`).join('');}
+async function searchSpainWeather(){const q=wxSearchInput.value.trim();if(!q)return;const d=await(await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&format=json`)).json();const h=(d.results||[]).find(x=>x.country_code==='ES');if(h)openCityWeather(h.latitude,h.longitude,h.name);}
+function useGpsSpainWeather(){navigator.geolocation?.getCurrentPosition(p=>openCityWeather(p.coords.latitude,p.coords.longitude,'GPS'));}
+
+const CURRENCY_LABELS={EUR:'€',MAD:'DH',USD:'$',GBP:'£'};
+let fxRatesEUR={EUR:1,MAD:10.9921,USD:1.085,GBP:0.85},fxLastUpdated='2026-12-14',fxIsLive=false,fxMode='mid';
+function loadFxCache(){try{const p=JSON.parse(localStorage.getItem(FX_CACHE_KEY)||'null');if(p?.rates?.MAD){fxRatesEUR={...fxRatesEUR,...p.rates};fxLastUpdated=p.updatedAt||fxLastUpdated;}const s=localStorage.getItem(FX_SPREAD_KEY);if(s!==null)fxSpreadPct.value=s;}catch(e){}}
+function getBoardMap(){try{return JSON.parse(localStorage.getItem(FX_BOARD_KEY)||'{}')||{};}catch(e){return{};}}
+function saveSpreadSetting(){localStorage.setItem(FX_SPREAD_KEY,fxSpreadPct.value||'0');convertCurrency();}
+function setFxMode(m){fxMode=m;document.querySelectorAll('.fx-mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));convertCurrency();}
+function getPairRates(from,to){if(from===to)return{mid:1,buy:1,sell:1,source:'auto'};const mid=(fxRatesEUR[to]||1)/(fxRatesEUR[from]||1),sp=+fxSpreadPct.value||0;let buy=mid*(1-sp/100),sell=mid*(1+sp/100),source=sp>0?'spread':'auto';const b=getBoardMap()[`${from}_${to}`];if(b){buy=b.buy||buy;sell=b.sell||sell;source='board';}return{mid,buy,sell,source};}
+function onCurrencyPairChange(){if(fxFrom.value===fxTo.value)fxTo.value=fxFrom.value==='EUR'?'MAD':'EUR';syncBoardInputs();renderQuickChips();convertCurrency();}
+function syncBoardInputs(){const e=getBoardMap()[`${fxFrom.value}_${fxTo.value}`];fxBoardBuy.value=e?.buy||'';fxBoardSell.value=e?.sell||'';}
+function swapCurrencies(){[fxFrom.value,fxTo.value]=[fxTo.value,fxFrom.value];syncBoardInputs();renderQuickChips();convertCurrency();}
+function renderQuickChips(){const sym=CURRENCY_LABELS[fxFrom.value],ps=fxFrom.value==='MAD'?[10,50,100,200,500,1000]:[1,10,20,50,100,500];fxQuickChips.innerHTML=ps.map(n=>`<button class="fx-chip" onclick="fxAmount.value=${n};convertCurrency()">${n} ${sym}</button>`).join('');}
+function convertCurrency(){const amt=Math.max(0,+fxAmount.value||0),from=fxFrom.value,to=fxTo.value,{mid,buy,sell,source}=getPairRates(from,to),rate=fxMode==='buy'?buy:fxMode==='sell'?sell:mid,fs=CURRENCY_LABELS[from],ts=CURRENCY_LABELS[to];fxBuyRateText.textContent=`Buy: ${formatMoney(buy,4)}`;fxSellRateText.textContent=`Sell: ${formatMoney(sell,4)}`;fxUnitRate.textContent=`1 ${fs} = ${formatMoney(rate,4)} ${ts}`;fxResultValue.textContent=`${formatMoney(amt*rate,2)} ${ts}`;fxReverseRate.textContent=`1 ${ts} = ${formatMoney(1/rate,4)} ${fs}`;fxStatusBadge.textContent=source==='board'?'لوحة':fxIsLive?'مباشر':'مرجعي';fxStatusBadge.className='fx-status'+(fxIsLive?'':' offline');fxUpdatedAt.textContent=fxLastUpdated;const steps=from==='MAD'?[10,50,100,500]:[1,10,50,100];fxQuickTable.innerHTML=steps.map(v=>`<div class="fx-table-row"><span>${v} ${fs}</span><strong>${formatMoney(v*rate,2)} ${ts}</strong></div>`).join('');}
+async function fetchLiveRates(m){try{const d=await(await fetch('https://open.er-api.com/v6/latest/EUR')).json();if(d?.result==='success'&&d.rates?.MAD){fxRatesEUR={EUR:1,MAD:+d.rates.MAD,USD:+d.rates.USD||fxRatesEUR.USD,GBP:+d.rates.GBP||fxRatesEUR.GBP};fxLastUpdated=new Date().toLocaleTimeString('ar-MA');fxIsLive=true;localStorage.setItem(FX_CACHE_KEY,JSON.stringify({rates:fxRatesEUR,updatedAt:fxLastUpdated}));convertCurrency();if(m)showToast('تحدّث ✓');return;}}catch(e){}fxIsLive=false;convertCurrency();}
+function applyBoardRates(){const b=getBoardMap();b[`${fxFrom.value}_${fxTo.value}`]={buy:+fxBoardBuy.value||0,sell:+fxBoardSell.value||0};localStorage.setItem(FX_BOARD_KEY,JSON.stringify(b));setFxMode('buy');}
+function resetToAutoRate(){localStorage.removeItem(FX_BOARD_KEY);fxSpreadPct.value='0';setFxMode('mid');}
+function copyFxResult(){navigator.clipboard?.writeText(fxResultValue.textContent);showToast('تم النسخ');}
+
+let scannedPages=[],activeScanFilter='doc';
+function setScanFilter(m){activeScanFilter=m;document.querySelectorAll('.scan-filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.filter===m));renderScanPages();}
+async function handleScanFiles(fl){for(const f of Array.from(fl||[])){const raw=await new Promise(r=>{const fr=new FileReader();fr.onload=e=>r(e.target.result);fr.readAsDataURL(f);});scannedPages.push({raw,rotation:0});}renderScanPages();}
+function rotateScanPage(i){scannedPages[i].rotation=(scannedPages[i].rotation+90)%360;renderScanPages();}
+function removeScanPage(i){scannedPages.splice(i,1);renderScanPages();}
+function clearScannedPages(){scannedPages=[];renderScanPages();}
+function renderScanPages(){if(!scannedPages.length){scanPagesContainer.innerHTML='<div class="scan-empty">لا توجد صفحات</div>';return;}scanPagesContainer.innerHTML='<div class="scan-pages-grid">'+scannedPages.map((p,i)=>`<div class="scan-page-card"><img src="${p.raw}" style="transform:rotate(${p.rotation}deg)"><div class="scan-page-tools"><button onclick="rotateScanPage(${i})">🔄</button><button onclick="removeScanPage(${i})">🗑️</button></div></div>`).join('')+'</div>';}
+async function generateScannedPDF(mode){if(!scannedPages.length)return;await ensureJsPDF();const doc=new window.jspdf.jsPDF();scannedPages.forEach((p,i)=>{if(i>0)doc.addPage();doc.addImage(p.raw,'JPEG',10,10,190,260);});const name=(pdfFileName.value||'CHARAFI-SCAN')+'.pdf';if(mode==='share'&&navigator.canShare){const f=new File([doc.output('blob')],name,{type:'application/pdf'});if(navigator.canShare({files:[f]})){await navigator.share({title:name,files:[f]});return;}}doc.save(name);}
+
+let map=null,selectedPlace=null,routeLayer=null;
+function getFrequentLocations(){try{return JSON.parse(localStorage.getItem(FREQ_LOC_STORAGE_KEY)||'[]');}catch(e){return[];}}
+function setFrequentLocations(l){localStorage.setItem(FREQ_LOC_STORAGE_KEY,JSON.stringify(l));}
+async function pasteFromClipboardToFreq(){freqPasteInput.value=(await navigator.clipboard?.readText())||'';}
+function addFrequentLocation(){const raw=freqPasteInput.value.trim();if(!raw)return;const l=getFrequentLocations();l.unshift({id:Date.now(),name:freqAliasInput.value.trim()||raw,raw});setFrequentLocations(l);renderFrequentLocations();}
+function renderFrequentLocations(){frequentLocationsList.innerHTML=getFrequentLocations().map(i=>`<div class="saved-item"><div>${escapeHtml(i.name)}</div><div class="saved-actions"><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(i.raw)}">Maps</a></div></div>`).join('');}
+function getStoredLocations(){try{return JSON.parse(localStorage.getItem(LOC_STORAGE_KEY)||'[]');}catch(e){return[];}}
+function setStoredLocations(l){localStorage.setItem(LOC_STORAGE_KEY,JSON.stringify(l));}
+async function initMap(){if(map||typeof L==='undefined')return;map=L.map('map').setView([41.6488,-0.8891],12);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);map.on('click',e=>{selectedPlace={lat:e.latlng.lat,lon:e.latlng.lng,name:customPlaceName.value||'مكان'};L.marker([e.latlng.lat,e.latlng.lng]).addTo(map);});}
+async function searchPlace(){const q=placeSearch.value.trim();if(!q)return;const d=await(await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=3&q=${encodeURIComponent(q)}`)).json();searchResults.innerHTML=d.map(p=>`<div class="saved-item">${escapeHtml(p.display_name)} <button onclick="pickSearch(${+p.lat},${+p.lon},'${escapeHtml(p.display_name).replace(/'/g,"\\'")}')">طريق</button></div>`).join('');}
+async function pickSearch(lat,lon,name){selectedPlace={lat,lon,name};await ensureLeaflet();initMap();map.setView([lat,lon],15);drawRealRoute(lat,lon,name);}
+async function myLocation(draw){await ensureLeaflet();initMap();navigator.geolocation?.getCurrentPosition(p=>{selectedPlace={lat:p.coords.latitude,lon:p.coords.longitude,name:'موقعي'};map.setView([p.coords.latitude,p.coords.longitude],15);if(draw&&selectedPlace)drawRealRoute(selectedPlace.lat,selectedPlace.lon,selectedPlace.name);});}
+function routeToSelectedPlace(){if(selectedPlace)drawRealRoute(selectedPlace.lat,selectedPlace.lon,selectedPlace.name);}
+async function drawRealRoute(dLat,dLon,dName){const c=map.getCenter();openGoogleMapsLink.href=`https://www.google.com/maps/dir/?api=1&origin=${c.lat},${c.lng}&destination=${dLat},${dLon}`;routeDestText.textContent=dName;routeBox.classList.add('show');const d=await(await fetch(`https://router.project-osrm.org/route/v1/driving/${c.lng},${c.lat};${dLon},${dLat}?overview=full&geometries=geojson`)).json();const r=d.routes?.[0];if(!r)return;if(routeLayer)map.removeLayer(routeLayer);routeLayer=L.polyline(r.geometry.coordinates.map(([x,y])=>[y,x]),{color:'#ffc52e',weight:5}).addTo(map);routeDist.textContent=`${(r.distance/1000).toFixed(1)} km`;routeTime.textContent=`${Math.round(r.duration/60)} د`;}
+function clearRoute(){if(routeLayer&&map)map.removeLayer(routeLayer);routeBox.classList.remove('show');}
+function saveCurrentLocation(){if(!selectedPlace)return;const l=getStoredLocations();l.unshift({id:Date.now(),name:customPlaceName.value||selectedPlace.name,...selectedPlace});setStoredLocations(l);loadSavedLocations();}
+function loadSavedLocations(){savedLocations.innerHTML=getStoredLocations().map(p=>`<div class="saved-item"><div>${escapeHtml(p.name)}</div><div class="saved-actions"><button onclick="pickSearch(${p.lat},${p.lon},'${escapeHtml(p.name).replace(/'/g,"\\'")}')">طريق</button><button class="delete" onclick="deleteLocation(${p.id})">حذف</button></div></div>`).join('');}
+function deleteLocation(id){setStoredLocations(getStoredLocations().filter(p=>p.id!==id));loadSavedLocations();}
+</script>
+</body>
+</html>
